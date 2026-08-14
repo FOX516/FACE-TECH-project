@@ -1,0 +1,213 @@
+body {
+  margin: 0;
+  line-height: normal;
+}
+
+:root {
+  /* fonts */
+  --font-montserrat: Montserrat;
+  --font-syne: Syne;
+
+  /* font sizes */
+  --font-size-35xl: 54px;
+  --font-size-13xl: 32px;
+
+  /* Colors */
+  --color-white: #fff;
+  --color-gray: #232323;
+  --color-cadetblue: #649396;
+  --color-aliceblue: #e2eefc;
+  --color-black: #000;
+
+  /* Paddings */
+  --padding-4xs: 9px;
+
+  /* Border radiuses */
+  --br-15xl-9: 34.9px;
+  --br-xl: 20px;
+  --br-12xl: 31px;
+}
+
+
+.main-page-child,
+.main-page-item {
+  position: absolute;
+  left: 0;
+  width: 1440px;
+}
+.main-page-child {
+  top: calc(50% - 512px);
+  background-color: var(--color-gray);
+  height: 1024px;
+}
+.main-page-item {
+  top: 109px;
+  height: 915px;
+  object-fit: cover;
+}
+.profile {
+  position: absolute;
+  height: 100%;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 261.4px);
+  border-radius: 34.86px;
+  background-color: var(--color-cadetblue);
+  width: 529.6px;
+}
+.proback-icon {
+  position: absolute;
+  top: 533px;
+  left: 24px;
+  width: 529px;
+  height: 120px;
+  overflow: hidden;
+}
+.p {
+  position: absolute;
+  height: 63.32%;
+  top: 5.51%;
+  bottom: 31.16%;
+  left: calc(50% - 224px);
+  border-radius: 34.86px;
+  background-color: var(--color-gray);
+  width: 447.5px;
+}
+.neutral-icon {
+  position: absolute;
+  top: 246px;
+  left: 194px;
+  width: 182px;
+}
+.lol-icon,
+.neutral-icon,
+.sad-icon {
+  height: 204px;
+  object-fit: cover;
+}
+.lol-icon {
+  position: absolute;
+  top: 39px;
+  left: 194px;
+  width: 182px;
+}
+.sad-icon {
+  top: 141px;
+  left: 61px;
+  width: 183px;
+}
+.angry-icon,
+.p1,
+.sad-icon {
+  position: absolute;
+}
+.angry-icon {
+  top: 141px;
+  left: 326px;
+  width: 183px;
+  height: 204px;
+  object-fit: cover;
+}
+.p1 {
+  height: 100%;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 224px);
+  border-radius: 34.86px;
+  background-color: var(--color-gray);
+  width: 448px;
+}
+.facial-emotion {
+  position: absolute;
+  height: 97.25%;
+  width: 119.22%;
+  top: 12.09%;
+  left: -9.6%;
+  font-size: var(--font-size-35xl);
+  display: inline-block;
+  font-family: var(--font-montserrat);
+  color: var(--color-white);
+  text-align: center;
+}
+.button {
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background-color: transparent;
+  position: absolute;
+  top: 461px;
+  left: 61px;
+  width: 448px;
+  height: 91px;
+}
+.profile-parent {
+  position: absolute;
+  top: calc(50% - 316px);
+  left: 726px;
+  width: 570px;
+  height: 653px;
+  overflow: hidden;
+}
+.p2 {
+  position: absolute;
+  height: 63.32%;
+  top: 5.67%;
+  bottom: 31.01%;
+  left: calc(50% - 220px);
+  border-radius: 34.86px;
+  background-color: var(--color-gray);
+  width: 447.5px;
+}
+.ampersand-icon {
+  position: absolute;
+  top: 86px;
+  left: calc(50% - 59px);
+  width: 126px;
+  height: 126px;
+  object-fit: cover;
+}
+.boy-icon,
+.elderly-person-icon,
+.gender-icon {
+  position: absolute;
+  top: 186px;
+  left: 117px;
+  width: 185px;
+  height: 216px;
+  object-fit: cover;
+}
+.boy-icon,
+.gender-icon {
+  left: 289px;
+  width: 203px;
+}
+.boy-icon {
+  left: 24px;
+  width: 185px;
+}
+.age-gender {
+  position: absolute;
+  height: 114.18%;
+  width: 119.2%;
+  top: 7.69%;
+  left: -9.82%;
+  font-size: var(--font-size-35xl);
+  display: inline-block;
+  font-family: var(--font-montserrat);
+  color: var(--color-white);
+  text-align: center;
+}
+.profile-group {
+  position: absolute;
+  top: calc(50% - 316px);
+  left: 144px;
+  width: 570px;
+  height: 653px;
+  overflow: hidden;
+}
+.main-page {
+  width: 100%;
+  position: relative;
+  height: 1024px;
+}
+

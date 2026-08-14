@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="initial-scale=1, width=device-width" />
+    <link rel="stylesheet" href="./CSS/age & gender.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" />
+</head>
+<body>
+    <div class="log-in-page-parent">
+        <main class="log-in-page">
+            <section class="log-in-page-inner">
+                <div class="frame-parent">
+                    <section class="frame-child">
+                        <img class="frame-item" id="video" />
+                    </section>
+                    <div class="go-back-button">
+                        <img class="go-back-button-child" alt="" src="./CSS/age & gender public/frame-2@2x.png" />
+                        <div class="profile-parent">
+                            <div class="profile"></div>
+                            <a class="go-back" href="main.html"></a>
+                            <button id="startButton" class="circled-play"></button>
+                        </div>
+                        <img class="proback-icon" loading="lazy" alt="" src="./CSS/age & gender public/proback1.svg" />
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        let isPythonCodeRunning = false; 
+        let cameraWindowOpen = false; 
+    
+        function handleButtonClick() {
+            if (!isPythonCodeRunning) {
+                window.electron.send('start-python-code');
+                isPythonCodeRunning = true; 
+                openCameraWindow(); 
+            } else {
+                window.electron.send('stop-python-code');
+                isPythonCodeRunning = false; 
+                closeCameraWindow(); 
+            }
+        }
+    
+        function openCameraWindow() {
+            const cameraElement = document.getElementById('video');
+            cameraElement.style.display = 'block';
+            cameraWindowOpen = true; 
+        }
+    
+        function closeCameraWindow() {
+            const cameraElement = document.getElementById('video');
+            cameraElement.style.display = 'none';
+            cameraWindowOpen = false; 
+        }
+    
+        document.getElementById('startButton').addEventListener('click', handleButtonClick);
+    
+        window.electron.receive('video-frame', (data) => {
+            const imageElement = document.getElementById('video');
+            imageElement.src = `data:image/jpeg;base64,${data}`;
+        });
+    
+        document.addEventListener('DOMContentLoaded', () => {
+            if (shouldBeOpenInitially()) {
+                openCameraWindow();
+            } else {
+                closeCameraWindow();
+            }
+        });
+    
+        function shouldBeOpenInitially() {
+            
+            return false; 
+        }
+    
+        window.addEventListener('beforeunload', () => {
+            if (cameraWindowOpen) {
+                closeCameraWindow();
+            }
+        });
+    
+        window.addEventListener('unload', () => {
+            if (cameraWindowOpen) {
+                closeCameraWindow();
+            }
+        });
+    </script>
+
+</body>
+</html>

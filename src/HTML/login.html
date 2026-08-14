@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="initial-scale=1, width=device-width" />
+  <link rel="stylesheet" href="./CSS/login.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" />
+</head>
+<body>
+  <div class="log-in-page">
+    <main class="log-in-page-inner">
+      <section class="frame-parent">
+        <div class="frame-group">
+          <img class="frame-child" alt="" src="./CSS/login public/frame-2@2x.png" />
+
+          <div class="go-back-wrapper">
+            <a class="go-back" href="home.html"></a>
+          </div>
+          <div class="frame-container">
+            <img
+              class="frame-icon"
+              loading="lazy"
+              alt=""
+              src="./CSS/login public/frame@2x.png"/>
+            <button class="login" id="loginButton">
+              <b class="login1">LOGIN</b></button>
+          </div>
+        </div>
+        <section class="frame-section">
+          <img class="frame-child" alt="" src="./CSS/register public/frame-2@2x.png" />
+          <video class="frame-item" id="webcam" autoplay></video>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const video = document.getElementById('webcam');
+      const loginButton = document.getElementById('loginButton');
+      
+      navigator.mediaDevices.getUserMedia({ video: true })
+          .then(stream => {
+              video.srcObject = stream;
+          })
+          .catch(err => {
+              console.error("Failed to access webcam:", err);
+          });
+
+      loginButton.addEventListener('click', function() {
+          const canvas = document.createElement('canvas');
+          canvas.width = video.videoWidth;
+          canvas.height = video.videoHeight;
+          const context = canvas.getContext('2d');
+          context.drawImage(video, 0, 0, canvas.width, canvas.height);
+          const imageData = canvas.toDataURL('image/png');
+
+          window.electron.send('login-user', { image: imageData });
+      });
+
+      window.electron.receive('login-response', (recognized, user) => {
+          if (recognized) {
+              window.location.href = '/main.html';
+          } else {
+              window.location.href = '/register.html';
+          }
+      });
+    });
+  </script>
+    
+    
+</body>
+</html>

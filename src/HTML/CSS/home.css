@@ -1,0 +1,221 @@
+body {
+  margin: 0;
+  line-height: normal;
+}
+
+:root {
+  /* fonts */
+  --font-montserrat: Montserrat;
+  --font-syne: Syne;
+
+  /* font sizes */
+  --font-size-13xl: 32px;
+
+  /* Colors */
+  --color-white: #fff;
+  --color-aliceblue: #e2eefc;
+  --color-black: #000;
+
+  /* Border radiuses */
+  --br-xl: 20px;
+}
+
+.back1,
+.welcome {
+  position: absolute;
+}
+.back1 {
+  top: -272px;
+  left: 0;
+  background-color: #232323;
+  width: 1440px;
+  height: 1024px;
+}
+.welcome {
+  height: 12.5%;
+  top: -12.5%;
+  left: calc(50% - 129px);
+  line-height: 80px;
+  display: inline-block;
+  width: 721px;
+}
+.back-2-icon {
+  position: absolute;
+  top: 47px;
+  left: 186px;
+  width: 1254px;
+  height: 705px;
+  object-fit: cover;
+}
+.back1-parent,
+.vector1-icon {
+  position: absolute;
+  top: 272px;
+  left: 0;
+  width: 1440px;
+  height: 1024px;
+}
+.vector1-icon {
+  height: 99.99%;
+  width: 100%;
+  top: 0;
+  right: 0;
+  bottom: 0.01%;
+  max-width: 100%;
+  overflow: hidden;
+  max-height: 100%;
+}
+.face {
+  margin: 0;
+}
+.face-tech {
+  position: absolute;
+  height: 18.26%;
+  width: 52.1%;
+  top: 4.2%;
+  left: 8.6%;
+  line-height: 70px;
+  display: inline-block;
+}
+.back-2 {
+  top: 0;
+  left: 0;
+  width: 428px;
+  height: 1024px;
+  text-align: left;
+  font-size: 96px;
+  font-family: var(--font-syne);
+}
+.back-2,
+.d-1-icon,
+.frame {
+  position: absolute;
+  overflow: hidden;
+}
+.d-1-icon {
+  height: 75.98%;
+  width: 36.39%;
+  top: 20.8%;
+  right: 58.82%;
+  bottom: 3.22%;
+  left: 4.79%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+}
+.frame {
+  top: 0;
+  left: 0;
+  width: 1440px;
+  height: 1024px;
+}
+.frame-icon,
+.frame2,
+.profile {
+  position: absolute;
+  top: 0;
+  width: 466px;
+}
+.profile {
+  height: 89.27%;
+  bottom: 10.73%;
+  left: calc(50% - 233px);
+  border-radius: 31px;
+  background-color: #649396;
+}
+.frame-icon,
+.frame2 {
+  left: 0;
+  height: 662px;
+  overflow: hidden;
+}
+.frame-icon {
+  top: 481px;
+  width: 465px;
+  height: 110px;
+}
+.register1 {
+  position: absolute;
+  top: calc(50% - 20px);
+  left: calc(50% - 83.5px);
+  font-size: var(--font-size-13xl);
+  font-family: var(--font-montserrat);
+  color: var(--color-black);
+  text-align: left;
+}
+.register {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: var(--br-xl);
+  background-color: var(--color-aliceblue);
+  width: 353px;
+  height: 88px;
+}
+.frame3,
+.icon,
+.register {
+  overflow: hidden;
+}
+.frame3 {
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background-color: transparent;
+  position: absolute;
+  top: 368px;
+  left: 56px;
+  width: 353px;
+  height: 96px;
+}
+.icon {
+  top: 55px;
+  left: 163px;
+  width: 139px;
+  height: 140px;
+  object-fit: contain;
+}
+.frame4,
+.icon,
+.login1 {
+  position: absolute;
+}
+.login1 {
+  top: 21.59%;
+  left: 34.84%;
+  font-size: var(--font-size-13xl);
+  font-family: var(--font-montserrat);
+  color: var(--color-black);
+  text-align: left;
+}
+.frame4 {
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background-color: transparent;
+  top: 235px;
+  left: 56px;
+  width: 353px;
+  height: 95px;
+  overflow: hidden;
+}
+.frame-parent,
+.frame1 {
+  height: 1024px;
+  overflow: hidden;
+}
+.frame1 {
+  position: absolute;
+  top: 362px;
+  left: 717px;
+  width: 1440px;
+}
+.frame-parent {
+  width: 100%;
+  position: relative;
+  background-color: var(--color-white);
+  text-align: center;
+  font-size: 90px;
+  color: var(--color-white);
+  font-family: var(--font-montserrat);
+}

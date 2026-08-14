@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="initial-scale=1, width=device-width" />
+  <link rel="stylesheet" href="./CSS/register.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700&display=swap" />
+</head>
+<body>
+  <div class="register">
+    <main class="frame3-parent">
+      <div class="frame3">
+        <div class="profile-background">
+          <div class="frame-parent">
+            <div class="icon-wrapper">
+              <img class="icon" alt="" src="./CSS/register public/icon@2x.png" />
+            </div>
+            <div class="frame-group">
+              <div class="name-wrapper">
+                <div class="name">Name</div>
+              </div>
+              <div class="name1">
+                <textarea class="name2" id="nameInput"></textarea>
+            </div>
+            </div>
+          </div>
+          <div class="frame-container">
+            <div class="accept-wrapper">
+              <button class="accept" id="acceptButton">
+                <b class="accept1">Accept</b></button>
+            </div>
+            <button class="try-again" id="nextButton">
+              <a class="try-again1" href="login.html">Next</a>
+            </button>
+          </div>
+        </div>
+        <img class="proback-icon" loading="lazy" alt="" src="./CSS/register public/proback.svg" />
+      </div>
+      <div class="go-back-wrapper">
+        <a class="go-back1" href="register.html"></a>
+        <a class="go-back" href="home.html"></a>
+      </div>
+    
+      <section class="frame-section">
+        <img class="frame-child" alt="" src="./CSS/register public/frame-2@2x.png" />
+        <video class="frame-item" id="webcam" autoplay></video>
+        <canvas id="canvas" class="frame-item" style="display:none;"></canvas>
+    </section>
+    
+    </main>
+  </div>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const video = document.getElementById('webcam');
+        const canvas = document.getElementById('canvas');
+        const context = canvas.getContext('2d');
+        const nameInput = document.getElementById('nameInput');
+        const frameSection = document.querySelector('.frame-section');  
+    
+        if (navigator.mediaDevices.getUserMedia) {
+            navigator.mediaDevices.getUserMedia({ video: true })
+            .then(function(stream) {
+                video.srcObject = stream;
+            })
+            .catch(function(err) {
+                console.error("Failed to access webcam: " + err);
+            });
+        }
+    
+        document.getElementById('acceptButton').addEventListener('click', function() {
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+            const imageData = canvas.toDataURL('image/png');
+    
+            video.style.display = 'none';
+            canvas.style.display = 'block';
+    
+            const name = nameInput.value;
+            console.log(imageData);
+            window.electron.send('register-user', { name: name, image: imageData });
+    
+            video.srcObject.getTracks().forEach(track => track.stop());
+        });
+    });
+    </script>
+    
+
+</body>
+</html>

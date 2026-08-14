@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="initial-scale=1, width=device-width" />
+    <link rel="stylesheet" href="./CSS/facial emotion.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" />
+</head>
+<body>
+    <div class="log-in-page-parent">
+        <main class="log-in-page">
+            <section class="log-in-page-inner">
+                <div class="frame-parent">
+                    <section class="frame-child">
+                        <img class="frame-item" id="video" />
+                    </section>
+                    <div class="go-back-button">
+                        <img class="go-back-button-child" alt="" src="./CSS/facial emotion public/frame-2@2x.png" />
+                        <div class="profile-parent">
+                            <div class="profile"></div>
+                            <a class="go-back" href="main.html"></a>
+                            <button id="startButton" class="circled-play"></button>
+                        </div>
+                        <img class="proback-icon" loading="lazy" alt="" src="./CSS/facial emotion public/proback1.svg" />
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        let isPythonCodeRunning = false;
+        let cameraWindowOpen = false;
+        const videoElement = document.getElementById('video');
+
+        videoElement.style.display = 'none';
+
+        function handleButtonClick() {
+            if (!isPythonCodeRunning) {
+                window.electron.send('start-facial-emotion-detection');
+                isPythonCodeRunning = true;
+                openCameraWindow();
+            } else {
+                window.electron.send('stop-facial-emotion-detection');
+                isPythonCodeRunning = false;
+                closeCameraWindow();
+            }
+        }
+
+        function openCameraWindow() {
+            videoElement.style.display = 'block';
+            cameraWindowOpen = true;
+        }
+
+        function closeCameraWindow() {
+            videoElement.style.display = 'none';
+            cameraWindowOpen = false;
+        }
+
+        document.getElementById('startButton').addEventListener('click', handleButtonClick);
+
+        window.electron.receive('emotion-video-frame', (data) => {
+            if (data) {
+                videoElement.src = `data:image/jpeg;base64,${data}`;
+                if (!cameraWindowOpen) {
+                    openCameraWindow();
+                }
+            }
+        });
+
+        document.querySelector('.go-back').addEventListener('click', (event) => {
+            event.preventDefault();
+            if (isPythonCodeRunning) {
+                window.electron.send('stop-facial-emotion-detection');
+                window.electron.receive('facial-emotion-stopped', () => {
+                    window.location.href = 'main.html';
+                });
+            } else {
+                window.location.href = 'main.html';
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!cameraWindowOpen) {
+                closeCameraWindow();
+            }
+        });
+
+        window.addEventListener('beforeunload', () => {
+            if (cameraWindowOpen) {
+                closeCameraWindow();
+            }
+        });
+
+        window.addEventListener('unload', () => {
+            if (cameraWindowOpen) {
+                closeCameraWindow();
+            }
+        });
+    </script>
+</body>
+</html>
